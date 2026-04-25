@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OT - Drive for Excellence</title>
+    <link rel="icon" type="image/jpeg" href="https://i.imgur.com/LQxH9cY.jpeg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+      
+        * { margin:0; padding:0; box-sizing:border-box; }
+      
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ffffff;
+        }
+      
+        .container {
+            background: #1a1a1a;
+            max-width: 620px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+      
+        .header {
+            background: #000000;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 5px solid #d4af37;
+        }
+      
+        .header img {
+            max-width: 350px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .language-selector, .tabs {
+            padding: 15px 20px;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .language-selector button, .tab-btn {
+            padding: 8px 18px;
+            background: #2a2a2a;
+            color: #fff;
+            border: 2px solid #444;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .language-selector button {
+            font-size: 1.5rem;
+            padding: 8px 12px;
+        }
+
+        .language-selector button.active, .tab-btn.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+            font-weight: 700;
+        }
+
+        .tab-btn:hover {
+            background: #333;
+            border-color: #555;
+        }
+
+        .form-container { padding: 40px 30px; }
+
+        .service-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #111;
+            border-radius: 12px;
+        }
+
+        .service-btn {
+            flex: 1;
+            padding: 12px 20px;
+            background: #2a2a2a;
+            color: #fff;
+            border: 2px solid #444;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .service-btn:hover {
+            background: #333;
+            border-color: #555;
+        }
+
+        .service-btn.active {
+            background: #d4af37;
+            color: #000;
+            border-color: #d4af37;
+        }
+
+        .vehicle-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .vehicle-price {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #d4af37;
+            font-size: 1rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #444;
+            border-radius: 10px;
+            font-size: 1.02rem;
+            background: #2a2a2a;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-wrapper input {
+            padding-right: 50px;
+        }
+
+        .date-time-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .date-time-row > div { flex: 1; }
+
+        .luggage-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .luggage-row > div { flex: 1; }
+
+        .phone-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .phone-row .country-code {
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        #priceEstimate {
+            background: #222;
+            border: 2px solid #d4af37;
+            border-radius: 14px;
+            padding: 22px 20px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        #estimatedPrice {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .fixed-price-box {
+            background: #222;
+            border: 2px solid #d4af37;
+            border-radius: 14px;
+            padding: 22px 20px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .fixed-price {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0 30px 0;
+        }
+
+        .payment-options label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #2a2a2a;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .payment-options label:hover {
+            background: #333;
+            border-color: #555;
+        }
+
+        .payment-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #d4af37;
+            flex-shrink: 0;
+        }
+
+        .payment-options input[type="radio"]:checked + span {
+            color: #d4af37;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 17px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        button[type="submit"]:hover { background: #1eb853; }
+
+        .transfer-form { display: none; }
+        .transfer-form.active { display: block; }
+
+        input[type="date"]:disabled,
+        input[type="time"]:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pac-container {
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 10px;
+            color: #ffffff;
+            z-index: 1000;
+        }
+
+        .pac-item {
+            color: #ffffff;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .pac-item:hover {
+            background-color: #3a3a3a;
+        }
+
+        .pac-matched {
+            color: #d4af37;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <img src="https://i.imgur.com/LQxH9cY.jpeg" alt="Opulence Transfers Banner">
+    </div>
+
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="en" title="English">🇬🇧</button>
+        <button class="lang-btn" data-lang="nl" title="Nederlands">🇳🇱</button>
+        <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="city" data-en="City Transfers" data-nl="Stadstransfers" data-es="Transferencias en Ciudad">City Transfers</button>
+        <button class="tab-btn" data-tab="airport" data-en="Airport Transfers" data-nl="Vliegveldtransfers" data-es="Transferencias al Aeropuerto">Airport Transfers</button>
+    </div>
+  
+    <div class="form-container">
+
+        <!-- CITY TRANSFERS -->
+        <div id="city-form" class="transfer-form active">
+            <form id="cityBookingForm">
+                <!-- Service Type Selector -->
+                <label id="label-service-type">Vehicle Type</label>
+                <div class="service-type-selector">
+                    <button type="button" class="service-btn active" data-service="sedan" id="btn-sedan">
+                        <span class="vehicle-label" data-en="Sedan" data-nl="Sedan" data-es="Sedán">Sedan</span>
+                    </button>
+                    <button type="button" class="service-btn" data-service="station" id="btn-station">
+                        <span class="vehicle-label" data-en="Station" data-nl="Station" data-es="Station">Station</span>
+                    </button>
+                    <button type="button" class="service-btn" data-service="van" id="btn-van">
+                        <span class="vehicle-label" data-en="Van" data-nl="Busje" data-es="Furgoneta">Van</span>
+                    </button>
+                </div>
+                <input type="hidden" id="city-service-type" value="sedan">
+
+                <label id="label-from">From</label>
+                <div class="input-wrapper">
+                    <input type="text" id="city-from" placeholder="Type departure address..." required>
+                </div>
+
+                <label id="label-to">To</label>
+                <div class="input-wrapper">
+                    <input type="text" id="city-to" placeholder="Type destination address..." required>
+                </div>
+
+                <div id="priceEstimate" class="fixed-price-box">
+                    <strong id="priceTitle">Set Rate</strong><br>
+                    <div class="fixed-price" id="estimatedPrice">€ —</div>
+                </div>
+
+                <div class="date-time-row">
+                    <div><label id="label-date">Date</label><input type="date" id="city-datum" required></div>
+                    <div><label id="label-time">Time</label><input type="time" id="city-tijd" required></div>
+                </div>
+
+                <label id="label-passengers">Number of passengers</label>
+                <select id="city-personen" required>
+                    <option value="1" data-en="1 passenger" data-nl="1 passagier" data-es="1 pasajero">1 passenger</option>
+                    <option value="2" selected data-en="2 passengers" data-nl="2 passagiers" data-es="2 pasajeros">2 passengers</option>
+                    <option value="3" data-en="3 passengers" data-nl="3 passagiers" data-es="3 pasajeros">3 passengers</option>
+                    <option value="4" data-en="4+ passengers" data-nl="4+ passagiers" data-es="4+ pasajeros">4+ passengers</option>
+                </select>
+
+                <div class="luggage-row">
+                    <div><label id="label-small-luggage">Small luggage</label><select id="city-kleine_bagage">
+                        <option value="0" data-en="None" data-nl="Geen" data-es="Ninguno">None</option>
+                        <option value="1" selected data-en="1 piece" data-nl="1 stuk" data-es="1 pieza">1 piece</option>
+                        <option value="2" data-en="2 pieces" data-nl="2 stuks" data-es="2 piezas">2 pieces</option>
+                        <option value="3" data-en="3 pieces" data-nl="3 stuks" data-es="3 piezas">3 pieces</option>
+                    </select></div>
+                    <div><label id="label-large-luggage">Large luggage</label><select id="city-grote_bagage" class="luggage-select" data-vehicle-type="sedan">
+                        <option value="0" data-en="None" data-nl="Geen" data-es="Ninguno">None</option>
+                        <option value="1" data-en="1 piece" data-nl="1 stuk" data-es="1 pieza">1 piece</option>
+                        <option value="2" data-en="2 pieces" data-nl="2 stuks" data-es="2 piezas">2 pieces</option>
+                    </select></div>
+                </div>
+
+                <label id="label-phone">Phone number</label>
+                <div class="phone-row">
+                    <select id="city-country_code" class="country-code" required>
+                        <option value="+31" selected>🇳🇱 +31</option>
+                        <option value="+1">🇺🇸 +1</option>
+                        <option value="+44">🇬🇧 +44</option>
+                        <option value="+49">🇩🇪 +49</option>
+                        <option value="+33">🇫🇷 +33</option>
+                        <option value="+34">🇪🇸 +34</option>
+                        <option value="+39">🇮🇹 +39</option>
+                        <option value="+32">🇧🇪 +32</option>
+                        <option value="+41">🇨🇭 +41</option>
+                        <option value="+351">🇵🇹 +351</option>
+                        <option value="+46">🇸🇪 +46</option>
+                        <option value="+47">🇳🇴 +47</option>
+                        <option value="+48">🇵🇱 +48</option>
+                        <option value="+52">🇲🇽 +52</option>
+                        <option value="+55">🇧🇷 +55</option>
+                        <option value="+7">🇷🇺 +7</option>
+                        <option value="+20">🇪🇬 +20</option>
+                        <option value="+27">🇿🇦 +27</option>
+                        <option value="+30">🇬🇷 +30</option>
+                        <option value="+81">🇯🇵 +81</option>
+                        <option value="+86">🇨🇳 +86</option>
+                        <option value="+91">🇮🇳 +91</option>
+                    </select>
+                    <input type="tel" id="city-telefoon" placeholder="612345678" required>
+                </div>
+
+                <label id="label-remarks">Remarks (optional)</label>
+                <textarea id="city-opmerkingen" rows="3" placeholder="E.g. hotel name, special requests..." data-en-placeholder="E.g. hotel name, special requests..." data-nl-placeholder="Bijv. hotelnaam, speciale verzoeken..." data-es-placeholder="P.ej. nombre del hotel, solicitudes especiales..."></textarea>
+
+                <label id="label-payment">Payment method</label>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="city-payment" value="Cash / Pin" checked>
+                        <span data-en="Cash / Pin 💵" data-nl="Contant / Pinnen 💵" data-es="Efectivo / Tarjeta 💵">Cash / Pin 💵</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="city-payment" value="Credit Card">
+                        <span data-en="Credit Card 💳" data-nl="Creditcard 💳" data-es="Tarjeta de Crédito 💳">Credit Card 💳</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="btn-book-city">💬 Book via WhatsApp</button>
+            </form>
+        </div>
+
+        <!-- AIRPORT TRANSFERS -->
+        <div id="airport-form" class="transfer-form">
+            <form id="airportBookingForm">
+                <!-- Service Type Selector for Airport -->
+                <label id="label-airport-service-type">Vehicle Type</label>
+                <div class="service-type-selector">
+                    <button type="button" class="service-btn active" data-service="station" id="btn-airport-station">
+                        <span class="vehicle-label" data-en="Station" data-nl="Station" data-es="Station">Station</span>
+                        <span class="vehicle-price">€50</span>
+                    </button>
+                    <button type="button" class="service-btn" data-service="sedan" id="btn-airport-sedan">
+                        <span class="vehicle-label" data-en="Sedan" data-nl="Sedan" data-es="Sedán">Sedan</span>
+                        <span class="vehicle-price">€60</span>
+                    </button>
+                    <button type="button" class="service-btn" data-service="van" id="btn-airport-van">
+                        <span class="vehicle-label" data-en="Van" data-nl="Busje" data-es="Furgoneta">Van</span>
+                        <span class="vehicle-price">€70</span>
+                    </button>
+                </div>
+                <input type="hidden" id="airport-service-type" value="station">
+
+                <label id="label-direction">Direction</label>
+                <select id="transfer-direction" required>
+                    <option value="from-airport" selected data-en="From the airport" data-nl="Van het vliegveld" data-es="Del aeropuerto">From the airport</option>
+                    <option value="to-airport" data-en="To the airport" data-nl="Naar het vliegveld" data-es="Al aeropuerto">To the airport</option>
+                </select>
+
+                <label id="label-airport">Choose Airport</label>
+                <select id="airport-select" required>
+                    <option value="AMS" data-price-sedan="60" data-price-station="50" data-price-van="70">Schiphol Airport (AMS)</option>
+                </select>
+
+                <label id="label-name">Full name</label>
+                <input type="text" id="naam" placeholder="Enter your full name" required data-en-placeholder="Enter your full name" data-nl-placeholder="Voer uw volledige naam in" data-es-placeholder="Ingrese su nombre completo">
+
+                <label id="label-pickup">Pickup address / Hotel</label>
+                <div class="input-wrapper">
+                    <input type="text" id="van" placeholder="Street, hotel name, city..." required data-en-placeholder="Street, hotel name, city..." data-nl-placeholder="Straat, hotelnaam, stad..." data-es-placeholder="Calle, nombre del hotel, ciudad...">
+                </div>
+
+                <label id="label-flight">Flight number (optional)</label>
+                <input type="text" id="flight" placeholder="e.g. KL1234 or BA456" data-en-placeholder="e.g. KL1234 or BA456" data-nl-placeholder="bijv. KL1234 of BA456" data-es-placeholder="p.ej. KL1234 o BA456">
+
+                <div class="date-time-row">
+                    <div><label id="label-date">Date</label><input type="date" id="datum" required></div>
+                    <div><label id="label-time">Time</label><input type="time" id="tijd" required></div>
+                </div>
+
+                <label id="label-passengers">Number of passengers</label>
+                <select id="personen" required>
+                    <option value="1" data-en="1 passenger" data-nl="1 passagier" data-es="1 pasajero">1 passenger</option>
+                    <option value="2" selected data-en="2 passengers" data-nl="2 passagiers" data-es="2 pasajeros">2 passengers</option>
+                    <option value="3" data-en="3 passengers" data-nl="3 passagiers" data-es="3 pasajeros">3 passengers</option>
+                    <option value="4" data-en="4+ passengers" data-nl="4+ passagiers" data-es="4+ pasajeros">4+ passengers</option>
+                </select>
+
+                <div class="luggage-row">
+                    <div><label id="label-small-luggage">Small luggage</label><select id="kleine_bagage">
+                        <option value="0" data-en="None" data-nl="Geen" data-es="Ninguno">None</option>
+                        <option value="1" selected data-en="1 piece" data-nl="1 stuk" data-es="1 pieza">1 piece</option>
+                        <option value="2" data-en="2 pieces" data-nl="2 stuks" data-es="2 piezas">2 pieces</option>
+                        <option value="3" data-en="3 pieces" data-nl="3 stuks" data-es="3 piezas">3 pieces</option>
+                    </select></div>
+                    <div><label id="label-large-luggage">Large luggage</label><select id="grote_bagage" class="luggage-select" data-vehicle-type="station">
+                        <option value="0" data-en="None" data-nl="Geen" data-es="Ninguno">None</option>
+                        <option value="1" data-en="1 piece" data-nl="1 stuk" data-es="1 pieza">1 piece</option>
+                        <option value="2" data-en="2 pieces" data-nl="2 stuks" data-es="2 piezas">2 pieces</option>
+                        <option value="3" data-en="3 pieces" data-nl="3 stuks" data-es="3 piezas">3 pieces</option>
+                        <option value="4" data-en="4 pieces" data-nl="4 stuks" data-es="4 piezas">4 pieces</option>
+                    </select></div>
+                </div>
+
+                <div class="fixed-price-box">
+                    <strong id="priceTitle-airport">Set Rate</strong><br>
+                    <div class="fixed-price" id="airportPrice">€50</div>
+                </div>
+
+                <label id="label-phone">Phone number</label>
+                <div class="phone-row">
+                    <select id="country_code" class="country-code" required>
+                        <option value="+31" selected>🇳🇱 +31</option>
+                        <option value="+1">🇺🇸 +1</option>
+                        <option value="+44">🇬🇧 +44</option>
+                        <option value="+49">🇩🇪 +49</option>
+                        <option value="+33">🇫🇷 +33</option>
+                        <option value="+34">🇪🇸 +34</option>
+                        <option value="+39">🇮🇹 +39</option>
+                        <option value="+32">🇧🇪 +32</option>
+                        <option value="+41">🇨🇭 +41</option>
+                        <option value="+351">🇵🇹 +351</option>
+                        <option value="+46">🇸🇪 +46</option>
+                        <option value="+47">🇳🇴 +47</option>
+                        <option value="+48">🇵🇱 +48</option>
+                        <option value="+52">🇲🇽 +52</option>
+                        <option value="+55">🇧🇷 +55</option>
+                        <option value="+7">🇷🇺 +7</option>
+                        <option value="+20">🇪🇬 +20</option>
+                        <option value="+27">🇿🇦 +27</option>
+                        <option value="+30">🇬🇷 +30</option>
+                        <option value="+81">🇯🇵 +81</option>
+                        <option value="+86">🇨🇳 +86</option>
+                        <option value="+91">🇮🇳 +91</option>
+                    </select>
+                    <input type="tel" id="telefoon" placeholder="612345678" required>
+                </div>
+
+                <label id="label-remarks">Remarks (optional)</label>
+                <textarea id="opmerkingen" rows="3" placeholder="E.g. terminal, meeting point..." data-en-placeholder="E.g. terminal, meeting point..." data-nl-placeholder="Bijv. terminal, ontmoetingspunt..." data-es-placeholder="P.ej. terminal, punto de encuentro..."></textarea>
+
+                <label id="label-payment">Payment method</label>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment" value="Cash / Pin" checked>
+                        <span data-en="Cash / Pin 💵" data-nl="Contant / Pinnen 💵" data-es="Efectivo / Tarjeta 💵">Cash / Pin 💵</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="Credit Card">
+                        <span data-en="Credit Card 💳" data-nl="Creditcard 💳" data-es="Tarjeta de Crédito 💳">Credit Card 💳</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="btn-book-airport">💬 Book via WhatsApp</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- Google Maps API -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBZNY3EoiAd-x2bTQpg2NnUmMZ4oZZ2xsk&libraries=places&loading=async" async defer></script>
+
+<script>
+    let currentLang = "en";
+    let cityFromAutocomplete, cityToAutocomplete, distanceService, geocoder;
+    let airportPickupAutocomplete;
+    let currentCityServiceType = "sedan";
+    let currentAirportServiceType = "station";
+
+    const PRICING_RATES = {
+        city: {
+            sedan: {
+                baseFare: 7.00,
+                kmRate: 2.30,
+                minRate: 0.55,
+                minimumFare: 20
+            },
+            station: {
+                baseFare: 7.00,
+                kmRate: 2.30,
+                minRate: 0.55,
+                minimumFare: 20
+            },
+            van: {
+                baseFare: 8.05,
+                kmRate: 2.65,
+                minRate: 0.63,
+                minimumFare: 23
+            }
+        },
+        airport: {
+            sedan: 60,
+            station: 50,
+            van: 70
+        }
+    };
+
+    const LUGGAGE_LIMITS = {
+        sedan: 2,
+        station: 4,
+        van: 6
+    };
+
+    const translations = {
+        en: { 
+            from:"From", to:"To", date:"Date", time:"Time", passengers:"Number of passengers",
+            smallLuggage:"Small luggage", largeLuggage:"Large luggage", phone:"Phone number",
+            remarks:"Remarks (optional)", payment:"Payment method", book:"💬 Book via WhatsApp",
+            airport:"Choose Airport", name:"Full name", pickup:"Pickup address / Hotel",
+            flight:"Flight number (optional)", priceTitle:"Set Rate",
+            direction:"Direction",
+            fromAirport:"From the airport",
+            toAirport:"To the airport",
+            serviceType:"Vehicle Type",
+            sedan:"Sedan",
+            station:"Station",
+            van:"Van",
+            cityTransfers:"City Transfers",
+            airportTransfers:"Airport Transfers"
+        },
+        nl: { 
+            from:"Van", to:"Naar", date:"Datum", time:"Tijd", passengers:"Aantal passagiers",
+            smallLuggage:"Kleine bagage", largeLuggage:"Grote bagage", phone:"Telefoonnummer",
+            remarks:"Opmerkingen (optioneel)", payment:"Betaalmethode", book:"💬 Boek via WhatsApp",
+            airport:"Kies Luchthaven", name:"Volledige naam", pickup:"Ophaaladres / Hotel",
+            flight:"Vluchtnummer (optioneel)", priceTitle:"Vaste Tarief",
+            direction:"Richting",
+            fromAirport:"Van het vliegveld",
+            toAirport:"Naar het vliegveld",
+            serviceType:"Voertuigtype",
+            sedan:"Sedan",
+            station:"Station",
+            van:"Busje",
+            cityTransfers:"Stadstransfers",
+            airportTransfers:"Vliegveldtransfers"
+        },
+        es: { 
+            from:"Partida", to:"Hacia", date:"Fecha", time:"Hora", passengers:"Número de pasajeros",
+            smallLuggage:"Equipaje pequeño", largeLuggage:"Equipaje grande", phone:"Número de teléfono",
+            remarks:"Observaciones (opcional)", payment:"Método de pago", book:"💬 Reservar por WhatsApp",
+            airport:"Elegir Aeropuerto", name:"Nombre completo", pickup:"Dirección de recogida / Hotel",
+            flight:"Número de vuelo (opcional)", priceTitle:"Tarifa Fija",
+            direction:"Dirección",
+            fromAirport:"Del aeropuerto",
+            toAirport:"Al aeropuerto",
+            serviceType:"Tipo de Vehículo",
+            sedan:"Sedán",
+            station:"Station",
+            van:"Furgoneta",
+            cityTransfers:"Transferencias en Ciudad",
+            airportTransfers:"Transferencias al Aeropuerto"
+        }
+    };
+
+    function setDateTimeConstraints() {
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        const timeInputs = document.querySelectorAll('input[type="time"]');
+        
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const minDate = `${year}-${month}-${day}`;
+        
+        dateInputs.forEach(input => {
+            input.setAttribute('min', minDate);
+        });
+
+        const hours = String(today.getHours()).padStart(2, '0');
+        const minutes = String(today.getMinutes()).padStart(2, '0');
+        const minTime = `${hours}:${minutes}`;
+
+        timeInputs.forEach(input => {
+            input.setAttribute('min', minTime);
+        });
+
+        dateInputs.forEach(dateInput => {
+            dateInput.addEventListener('change', () => {
+                const selectedDate = new Date(dateInput.value);
+                const todayDate = new Date();
+                todayDate.setHours(0, 0, 0, 0);
+                selectedDate.setHours(0, 0, 0, 0);
+
+                const correspondingTimeInput = dateInput.closest('.date-time-row').querySelector('input[type="time"]');
+                
+                if (selectedDate.getTime() === todayDate.getTime()) {
+                    correspondingTimeInput.setAttribute('min', minTime);
+                } else {
+                    correspondingTimeInput.removeAttribute('min');
+                }
+            });
+        });
+    }
+
+    function updateLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+
+        document.getElementById('label-from').textContent = t.from;
+        document.getElementById('label-to').textContent = t.to;
+        document.getElementById('label-date').textContent = t.date;
+        document.getElementById('label-time').textContent = t.time;
+        document.getElementById('label-passengers').textContent = t.passengers;
+        document.getElementById('label-small-luggage').textContent = t.smallLuggage;
+        document.getElementById('label-large-luggage').textContent = t.largeLuggage;
+        document.getElementById('label-phone').textContent = t.phone;
+        document.getElementById('label-remarks').textContent = t.remarks;
+        document.getElementById('label-payment').textContent = t.payment;
+        document.getElementById('btn-book-city').textContent = t.book;
+        document.getElementById('btn-book-airport').textContent = t.book;
+        document.getElementById('label-airport').textContent = t.airport;
+        document.getElementById('label-name').textContent = t.name;
+        document.getElementById('label-flight').textContent = t.flight;
+        document.getElementById('priceTitle').textContent = t.priceTitle;
+        document.getElementById('priceTitle-airport').textContent = t.priceTitle;
+        document.getElementById('label-direction').textContent = t.direction;
+        document.getElementById('label-service-type').textContent = t.serviceType;
+        document.getElementById('label-airport-service-type').textContent = t.serviceType;
+        
+        updateVehicleTypeButtons(lang, t);
+        updateTabButtons(lang, t);
+        updateDropdownOptions(lang);
+        updatePlaceholders(lang);
+
+        updatePickupLabel();
+    }
+
+    function updateVehicleTypeButtons(lang, t) {
+        document.querySelector('#btn-sedan .vehicle-label').textContent = t.sedan;
+        document.querySelector('#btn-station .vehicle-label').textContent = t.station;
+        document.querySelector('#btn-van .vehicle-label').textContent = t.van;
+
+        document.querySelector('#btn-airport-station .vehicle-label').textContent = t.station;
+        document.querySelector('#btn-airport-sedan .vehicle-label').textContent = t.sedan;
+        document.querySelector('#btn-airport-van .vehicle-label').textContent = t.van;
+    }
+
+    function updateTabButtons(lang, t) {
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(btn => {
+            const tabType = btn.dataset.tab;
+            if (tabType === 'city') {
+                btn.textContent = t.cityTransfers;
+            } else if (tabType === 'airport') {
+                btn.textContent = t.airportTransfers;
+            }
+        });
+    }
+
+    function updateDropdownOptions(lang) {
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            const options = select.querySelectorAll('option');
+            options.forEach(option => {
+                const text = option.getAttribute(`data-${lang}`);
+                if (text) {
+                    option.textContent = text;
+                }
+            });
+        });
+    }
+
+    function updatePlaceholders(lang) {
+        const inputs = document.querySelectorAll('input[type="text"], textarea');
+        inputs.forEach(input => {
+            const placeholder = input.getAttribute(`data-${lang}-placeholder`);
+            if (placeholder) {
+                input.placeholder = placeholder;
+            }
+        });
+    }
+
+    function updateLuggageOptions(serviceType, selectElement) {
+        const limit = LUGGAGE_LIMITS[serviceType];
+        const options = selectElement.querySelectorAll('option');
+        
+        options.forEach(option => {
+            const value = parseInt(option.value);
+            if (value > limit) {
+                option.style.display = 'none';
+            } else {
+                option.style.display = '';
+            }
+        });
+
+        if (parseInt(selectElement.value) > limit) {
+            selectElement.value = '0';
+        }
+    }
+
+    function updatePickupLabel() {
+        const direction = document.getElementById('transfer-direction').value;
+        const pickupLabel = document.getElementById('label-pickup');
+
+        if (direction === "from-airport") {
+            pickupLabel.textContent = currentLang === "nl" ? "Bestemming" : 
+                                      currentLang === "es" ? "Destino" : 
+                                      "Destination";
+        } else {
+            pickupLabel.textContent = currentLang === "nl" ? "Ophaaladres / Hotel" : 
+                                      currentLang === "es" ? "Dirección de recogida / Hotel" : 
+                                      "Pickup address / Hotel";
+        }
+    }
+
+    function initGoogleAutocomplete() {
+        const options = {
+            componentRestrictions: { country: ['nl','be','de','fr','gb'] },
+            types: ['geocode', 'establishment']
+        };
+
+        cityFromAutocomplete = new google.maps.places.Autocomplete(document.getElementById('city-from'), options);
+        cityToAutocomplete   = new google.maps.places.Autocomplete(document.getElementById('city-to'), options);
+        airportPickupAutocomplete = new google.maps.places.Autocomplete(document.getElementById('van'), options);
+        
+        distanceService      = new google.maps.DistanceMatrixService();
+        geocoder             = new google.maps.Geocoder();
+
+        cityFromAutocomplete.addListener('place_changed', calculateCityPrice);
+        cityToAutocomplete.addListener('place_changed', calculateCityPrice);
+    }
+
+    function calculateCityPrice() {
+        const origin = cityFromAutocomplete.getPlace();
+        const dest   = cityToAutocomplete.getPlace();
+        if (!origin?.geometry || !dest?.geometry) return;
+
+        const rates = PRICING_RATES.city[currentCityServiceType];
+
+        distanceService.getDistanceMatrix({
+            origins: [origin.geometry.location],
+            destinations: [dest.geometry.location],
+            travelMode: 'DRIVING',
+            unitSystem: google.maps.UnitSystem.METRIC
+        }, (response, status) => {
+            if (status !== 'OK') return;
+            const el = response.rows[0].elements[0];
+            if (el.status !== 'OK') return;
+
+            const km = el.distance.value / 1000;
+            const min = el.duration.value / 60;
+            
+            let price = rates.baseFare + (rates.kmRate * km) + (rates.minRate * min);
+            price = Math.max(rates.minimumFare, Math.ceil(price));
+
+            document.getElementById('estimatedPrice').textContent = `€${price}`;
+        });
+    }
+
+    document.querySelectorAll('#city-form .service-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('#city-form .service-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCityServiceType = btn.dataset.service;
+            document.getElementById('city-service-type').value = currentCityServiceType;
+            
+            const cityLuggageSelect = document.getElementById('city-grote_bagage');
+            updateLuggageOptions(currentCityServiceType, cityLuggageSelect);
+            
+            calculateCityPrice();
+        });
+    });
+
+    document.querySelectorAll('#airport-form .service-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelectorAll('#airport-form .service-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentAirportServiceType = btn.dataset.service;
+            document.getElementById('airport-service-type').value = currentAirportServiceType;
+            
+            const airportLuggageSelect = document.getElementById('grote_bagage');
+            updateLuggageOptions(currentAirportServiceType, airportLuggageSelect);
+            
+            const price = PRICING_RATES.airport[currentAirportServiceType];
+            document.getElementById('airportPrice').textContent = `€${price}`;
+        });
+    });
+
+    document.getElementById('transfer-direction').addEventListener('change', updatePickupLabel);
+
+    document.getElementById("cityBookingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const serviceType = currentCityServiceType.charAt(0).toUpperCase() + currentCityServiceType.slice(1);
+        const bericht = `*🚕 Opulence Transfers - City Transfer*\n\nVehicle Type: ${serviceType}\nFrom: ${document.getElementById("city-from").value}\nTo: ${document.getElementById("city-to").value}\nDate & Time: ${document.getElementById("city-datum").value} at ${document.getElementById("city-tijd").value}\nPassengers: ${document.getElementById("city-personen").value}\nPrice: ${document.getElementById("estimatedPrice").textContent}\nPayment: ${document.querySelector('input[name="city-payment"]:checked').value}\n\nPlease confirm!`;
+        window.open(`https://wa.me/31613028325?text=${encodeURIComponent(bericht)}`, "_blank");
+    });
+
+    document.getElementById("airportBookingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const serviceType = currentAirportServiceType.charAt(0).toUpperCase() + currentAirportServiceType.slice(1);
+        const selected = document.getElementById('airport-select').options[document.getElementById('airport-select').selectedIndex];
+        const bericht = `*🚕 Opulence Transfers - Airport Transfer*\n\nVehicle Type: ${serviceType}\nAirport: ${selected.text}\nName: ${document.getElementById("naam").value}\nAddress: ${document.getElementById("van").value}\nFlight: ${document.getElementById("flight").value || "Not provided"}\nDate & Time: ${document.getElementById("datum").value} at ${document.getElementById("tijd").value}\nPassengers: ${document.getElementById("personen").value}\nPrice: ${document.getElementById("airportPrice").textContent}\nPayment: ${document.querySelector('input[name="payment"]:checked').value}\n\nPlease confirm!`;
+        window.open(`https://wa.me/31613028325?text=${encodeURIComponent(bericht)}`, "_blank");
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.transfer-form').forEach(f => f.classList.remove('active'));
+            document.getElementById(btn.dataset.tab + '-form').classList.add('active');
+        });
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateLanguage(btn.dataset.lang);
+        });
+    });
+
+    window.addEventListener('load', () => {
+        updateLanguage("en");
+        updatePickupLabel();
+        setDateTimeConstraints();
+        
+        updateLuggageOptions('sedan', document.getElementById('city-grote_bagage'));
+        updateLuggageOptions('station', document.getElementById('grote_bagage'));
+
+        setTimeout(() => {
+            if (typeof google !== 'undefined' && google.maps && google.maps.places) {
+                initGoogleAutocomplete();
+            }
+        }, 1000);
+    });
+</script>
+</body>
+</html>
